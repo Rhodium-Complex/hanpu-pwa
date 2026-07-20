@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4f91">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="頒布管理">
+  <meta name="description" content="イベント会場で同人誌の頒布数と売上をオフラインで記録するPWAです。">
+  <meta property="og:title" content="同人誌頒布管理"><meta property="og:description" content="オフラインで、迷わず記録。"><meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="styles.css"><title>同人誌頒布管理</title>
+</head>
+<body> 
+  <main class="app-shell">
+    <header class="app-header"><div><p class="eyebrow">OFFLINE SALES LOG</p><h1>同人誌頒布管理</h1></div><div class="header-actions"><button id="show-settings" class="button ghost" type="button">商品設定</button><button id="show-summary" class="button ghost" type="button">集計</button></div></header>
+    <section id="sale-view"><section class="block"><div class="section-heading"><h2>商品を選ぶ</h2><span>タップで 1 冊追加</span></div><div id="product-grid" class="product-grid"></div></section>
+      <section class="cart-card"><div class="section-heading"><h2>今回の頒布</h2><span id="cart-status">商品を選んでください</span></div><div id="cart-items" class="cart-items" aria-live="polite"></div><div class="total"><span>合計</span><strong id="cart-total">¥0</strong></div><div class="cart-meta"><span id="cart-count">0 冊</span><button id="undo-last" class="text-button" type="button" disabled>直前の頒布を取り消す</button></div><div class="actions"><button id="clear-cart" class="button outline danger" type="button" disabled>すべて取り消す</button><button id="confirm-sale" class="button primary" type="button" disabled>頒布を確定</button></div></section>
+    </section>
+    <section id="settings-view" class="hidden"><div class="view-heading"><div><p class="eyebrow">PRODUCTS</p><h2>商品設定</h2></div><button class="button ghost back" type="button">頒布画面へ</button></div><section class="panel"><h3 id="form-title">商品を追加</h3><form id="product-form"><label>商品名<input id="product-name" maxlength="50" autocomplete="off" required placeholder="例：新刊 A"></label><label>価格（税込）<input id="product-price" type="number" inputmode="numeric" min="0" max="999999" step="1" required placeholder="例：1000"></label><div class="actions"><button id="cancel-edit" class="button outline hidden" type="button">編集をやめる</button><button class="button primary" type="submit">保存</button></div></form></section><section class="panel"><h3>登録済みの商品</h3><p class="hint">非表示にした商品は頒布画面に出ません。過去の集計は残ります。</p><div id="product-settings-list" class="settings-list"></div></section></section>
+    <section id="summary-view" class="hidden"><div class="view-heading"><div><p class="eyebrow">TODAY</p><h2>頒布集計</h2></div><button class="button ghost back" type="button">頒布画面へ</button></div><div class="metrics"><article><span>頒布回数</span><strong id="metric-transactions">0</strong><small>回</small></article><article><span>頒布冊数</span><strong id="metric-books">0</strong><small>冊</small></article><article><span>売上</span><strong id="metric-sales">¥0</strong></article></div><section class="panel"><h3>商品別</h3><div id="product-summary" class="summary-list"></div></section><section class="panel"><h3>時間帯別</h3><div id="hour-summary" class="summary-list"></div></section><section class="panel"><h3>頒布履歴</h3><div id="transaction-history" class="history-list"></div></section><section class="panel maintenance"><h3>当日のデータを初期化</h3><p>頒布履歴と未確定の商品をすべて消去します。商品設定は残ります。</p><button id="reset-day" class="button outline danger" type="button">当日の集計を初期化</button></section></section>
+  </main>
+  <dialog id="confirm-dialog"><form method="dialog"><p class="eyebrow">CONFIRM</p><h2 id="dialog-title">確認</h2><p id="dialog-message"></p><div class="actions"><button class="button outline" value="cancel" type="submit">戻る</button><button id="dialog-ok" class="button primary" value="ok" type="submit">確定する</button></div></form></dialog><div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body></html>

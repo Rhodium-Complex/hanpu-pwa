@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Generated build output and archives
+dist/
+*.tar.gz
+
+# Codex Sites project-specific metadata
+.openai/
+
+# Logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
